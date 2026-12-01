@@ -43,6 +43,10 @@ piè di pagina), le immagini (`assets/foto.jpg`, `og-image.png`, icone, `logo.sv
 (`fonts/OFL-*.txt`), `CNAME` e i file di verifica di Google e Bing. I file dei caratteri in `fonts/` (`.woff2`) li scrive
 `gen/caratteri.py` (sotto).
 
+IndexNow: dopo ogni pubblicazione `.github/workflows/indexnow.yml` segnala a Bing (e agli altri motori che usano
+IndexNow) le pagine con la data di ultima modifica cambiata nella sitemap. La chiave è il file `<chiave>.txt` alla
+radice: non va cancellato. Per inviare tutte le pagine: su GitHub, Actions > IndexNow > Run workflow.
+
 ## Contenuto della cartella
 
 - `genera.py`: comando unico di generazione.
