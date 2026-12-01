@@ -1,0 +1,64 @@
+name: IndexNow
+# Dopo ogni pubblicazione del sito avvisa Bing (e gli altri motori che usano IndexNow) delle pagine cambiate:
+# quelle con <lastmod> diverso nella sitemap rispetto alla pubblicazione precedente.
+# A mano (Actions > IndexNow > Run workflow) si possono inviare tutte le pagine della sitemap.
+# La chiave è nel file 6d0c8f6955d129f3ebd256803a2a0b43.txt alla radice del sito: non va cancellato.
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tutte:
+        description: Invia tutte le pagine della sitemap
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency: indexnow
+jobs:
+  invia:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      HOST: calcolaprecetti.it
+      KEY: 6d0c8f6955d129f3ebd256803a2a0b43
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Pagine da segnalare
+        run: |
+          set -euo pipefail
+          pagine() { grep -o '<loc>[^<]*</loc><lastmod>[^<]*</lastmod>' "$1" | sed 's#<loc>\(.*\)</loc><lastmod>\(.*\)</lastmod>#\1 \2#' | sort; }
+          pagine sitemap.xml > ora.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.tutte }}" = "true" ]; then
+            cut -d' ' -f1 ora.txt > invia.txt
+          else
+            prima=$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages-build-deployment --status success --limit 2 --json headSha --jq '.[1].headSha' || true)
+            if [ -n "$prima" ] && git cat-file -e "$prima:sitemap.xml" 2>/dev/null; then
+              git show "$prima:sitemap.xml" > prima.xml
+              pagine prima.xml > prima.txt
+              comm -13 prima.txt ora.txt | cut -d' ' -f1 > invia.txt
+            else
+              soglia=$(date -u -d '3 days ago' +%F)
+              awk -v s="$soglia" '$2 >= s {print $1}' ora.txt > invia.txt
+            fi
+          fi
+          echo "Pagine da segnalare:"
+          cat invia.txt
+      - name: Invio a IndexNow
+        run: |
+          set -euo pipefail
+          if [ ! -s invia.txt ]; then echo "Nessuna pagina cambiata."; exit 0; fi
+          test "$(curl -fsS "https://$HOST/$KEY.txt")" = "$KEY" || { echo "Chiave non raggiungibile: https://$HOST/$KEY.txt"; exit 1; }
+          jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" --rawfile u invia.txt \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: ($u | split("\n") | map(select(length > 0)))}' > corpo.json
+          codice=$(curl -sS -o risposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @corpo.json)
+          echo "Risposta di IndexNow: $codice"
+          cat risposta.txt || true
+          case "$codice" in 200|202) ;; *) exit 1 ;; esac
