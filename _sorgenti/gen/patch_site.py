@@ -137,6 +137,9 @@ print('index.html')
 h = url(rd('index.html'), 'intestazione')
 h = swap(h, "<title>calcolaprecetti.it – Calcolo delle somme dell'atto di precetto</title>",
          "<title>Calcolo dell'atto di precetto: somme, interessi, compenso e spese</title>", 'titolo con compenso e spese')
+# titolo dell'anteprima quando la home è condivisa (LinkedIn, WhatsApp, X): descrittivo, non il solo nome del sito
+h = swap(h, '<meta property="og:title" content="calcolaprecetti.it">',
+         '<meta property="og:title" content="Calcolo delle somme del precetto, pronto per Word">', 'titolo per la condivisione')
 h = swap(h, '<main class="wrap layout">', '<main class="wrap calcolo">\n<div class="layout">', 'calcolo e spiegazione nella stessa area')
 h = swap(h, '  </section>\n</main>', '  </section>\n</div>\n' + HOME_INFO + '\n</main>', 'spiegazione, compenso e domande frequenti')
 h = swap(h,
