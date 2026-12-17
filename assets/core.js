@@ -69,7 +69,7 @@ var SITO = {
    aperti con «Apri nel calcolo», devono tornare.
    ===================================================================== */
 var TABELLE = {
-  aggiornamento: 'settembre 2026',
+  aggiornamento: 'dicembre 2026',
   legali: [ // [dal, tasso %, fonte]
     ['1997-01-01', 5, 'L. 23.12.1996, n. 662, art. 2, comma 185'],
     ['1999-01-01', 2.5, 'D.M. 10.12.1998'],
@@ -92,9 +92,10 @@ var TABELLE = {
     ['2023-01-01', 5, 'D.M. 13.12.2022, G.U. n. 292 del 15.12.2022'],
     ['2024-01-01', 2.5, "D.M. 29.11.2023, G.U. n. 288 dell'11.12.2023"],
     ['2025-01-01', 2, 'D.M. 10.12.2024, G.U. n. 294 del 16.12.2024'],
-    ['2026-01-01', 1.6, 'D.M. 10.12.2025, G.U. n. 289 del 13.12.2025']
+    ['2026-01-01', 1.6, 'D.M. 10.12.2025, G.U. n. 289 del 13.12.2025'],
+    ['2027-01-01', 3.4, 'D.M. 14.12.2026, G.U. n. 291 del 15.12.2026']
   ],
-  legaliPubblicatiFinoAl: '2026-12-31',
+  legaliPubblicatiFinoAl: '2027-12-31',
   bce: [ // [dal, tasso di riferimento BCE %, fonte] — al moratorio si aggiungono 8 punti
     // dal 2002 al 2012: regime previgente, per i contratti conclusi fino al 31.12.2012 si aggiungono 7 punti
     ['2002-07-01', 3.35], ['2003-01-01', 2.85], ['2003-07-01', 2.10], ['2004-01-01', 2.02], ['2004-07-01', 2.01],
@@ -118,6 +119,7 @@ var TABELLE = {
   rimborsoForfettario: 15, cpa: 4, iva: 22,
   forfettario231: 40, // € di risarcimento forfettario delle spese di recupero (art. 6 D.Lgs. n. 231/2002)
   registro: [ // [data, cosa è cambiato] — le righe più recenti in alto
+    ['2026-12-17', "Interessi legali 2027: 3,40% dal 01.01.2027 (D.M. 14.12.2026, G.U. n. 291 del 15.12.2026)."],
     ['2026-10-28', "Nel calcolo delle somme del precetto si possono aggiungere i € 40,00 di risarcimento forfettario (art. 6 D.Lgs. n. 231/2002), se riconosciuti nel titolo."],
     ['2026-10-08', "Nuova organizzazione del sito: i termini del precetto hanno una pagina propria; tabelle dei tassi, casi di verifica e registro sono riuniti nella pagina «Tassi e verifiche»; privacy e note legali hanno pagine proprie; nuova pagina «Chi sono»."],
     ['2026-10-06', "Pagina del calcolo interessi moratori ampliata: tassi dal 2002 con il regime dei contratti anteriori al 2013 (tasso BCE + 7 punti), maggiorazione per prodotti agricoli e alimentari, guida e domande frequenti."],
