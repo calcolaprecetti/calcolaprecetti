@@ -359,10 +359,10 @@ js = swap(js,
           "   aperti con «Apri nel calcolo», devono tornare.",
           'verifica nella pagina dei tassi')
 js = swap(js,
-          "  registro: [ // [data, cosa è cambiato] — le righe più recenti in alto\n",
-          "  registro: [ // [data, cosa è cambiato] — le righe più recenti in alto\n"
-          "    ['2026-10-08', \"Nuova organizzazione del sito: i termini del precetto hanno una pagina propria; tabelle dei tassi, casi di verifica e registro sono riuniti nella pagina «Tassi e verifiche»; privacy e note legali hanno pagine proprie; nuova pagina «Chi sono».\"],\n",
-          'riga del registro')
+          "    ['2026-10-06', ",
+          "    ['2026-10-08', \"Nuova organizzazione del sito: i termini del precetto hanno una pagina propria; tabelle dei tassi, casi di verifica e registro sono riuniti nella pagina «Tassi e verifiche»; privacy e note legali hanno pagine proprie; nuova pagina «Chi sono».\"],\n"
+          "    ['2026-10-06', ",
+          'riga del registro')  # prima della riga del 06.10: le righe aggiunte in cima ai sorgenti restano in alto
 CASI = '''
 /* =====================================================================
    CASI DI VERIFICA (pagina «Tassi e verifiche»)
