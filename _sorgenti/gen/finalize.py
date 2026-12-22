@@ -48,6 +48,7 @@ SCROLL = {  # tabelle che scorrono di lato: nome letto dai lettori di schermo
     'miniTable': 'Dettaglio del calcolo degli interessi moratori',
     'ratesTable': 'Tabella dei tassi moratori dal 2002',
     'costiTable': 'Costi del decreto ingiuntivo per valore del credito',  # guida al decreto ingiuntivo
+    'contoAcconti': 'Passaggi del calcolo con gli acconti',  # approfondimento sugli acconti
 }
 # caratteri usati da tutte le pagine fin dal primo schermo: testo (Titillium) e titoli (EB Garamond).
 # Gli altri pesi arrivano subito dopo; il latino esteso (file -ext) solo se la pagina ne ha bisogno.
