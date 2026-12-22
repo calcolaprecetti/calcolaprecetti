@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_guides import (BASE, CHI_SONO, CONTACT_SITO, FOOTER, G3, GUIDE, ICON_OUT, NEWSLETTER, NEWSLETTER_URL, PIVA, SITE, tidy,  # noqa: E402
+from build_guides import (BASE, CHI_SONO, CONTACT_SITO, FOOTER, G3, GUIDE, ICON_OUT, LINKEDIN, NEWSLETTER, NEWSLETTER_URL, PIVA, SITE, tidy,  # noqa: E402
                           VALUTAZIONE, VALUTAZIONE_CONSEGNA, VALUTAZIONE_PREZZO, VALUTAZIONE_REGIME, VALUTAZIONE_URL,
                           contact, head, nav, tail, write)
 
@@ -69,10 +69,11 @@ def con_nodi(ld):
         return ld
     import json
     testo = json.dumps(ld)
+    # sameAs del sito: la pagina LinkedIn di calcolaprecetti.it; sameAs della persona: il profilo LinkedIn personale
     extra = [{"@type": "WebSite", "@id": SITO_ID, "name": "calcolaprecetti.it", "url": BASE + "/", "inLanguage": "it-IT",
-              "publisher": {"@id": PERSONA_ID}}]
+              "publisher": {"@id": PERSONA_ID}, "sameAs": [LINKEDIN]}]
     if '"@id": "%s", "name"' % PERSONA_ID not in testo:
-        extra.append({k: _person[k] for k in ("@type", "@id", "name", "jobTitle", "url", "memberOf", "workLocation")})
+        extra.append({k: _person[k] for k in ("@type", "@id", "name", "jobTitle", "url", "memberOf", "sameAs", "workLocation") if k in _person})
     return dict(ld, **{'@graph': ld['@graph'] + extra})
 
 
