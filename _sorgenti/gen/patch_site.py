@@ -103,7 +103,8 @@ HOME_FAQ = [
      'notifica. I € 40 di risarcimento forfettario dell\'art. 6 del D.Lgs. 231/2002 si chiedono solo se il titolo li riconosce.'),
     ('Come si imputano gli acconti?',
      'Nell\'ordine dell\'art. 1194 c.c.: prima alle spese liquidate nel titolo, poi agli interessi maturati fino al pagamento, '
-     'infine al capitale. Il calcolo lo fa da solo e, dopo ogni acconto, calcola gli interessi sul capitale che resta.'),
+     'infine al capitale. Il calcolo lo fa da solo e, dopo ogni acconto, calcola gli interessi sul capitale che resta. '
+     'Un esempio svolto, con un acconto prima e uno dopo il decreto ingiuntivo, è nell\'<a href="/approfondimenti/precetto-acconti/">approfondimento sugli acconti</a>.'),
     ('Entro quando va eseguito il precetto?',
      'Il debitore ha almeno 10 giorni dalla notifica per pagare (art. 480 c.p.c.); se l\'esecuzione non inizia entro 90 giorni '
      'dalla notifica, il precetto perde efficacia (art. 481 c.p.c.). Le date esatte, con festivi e sospensioni, le calcoli '
@@ -300,7 +301,7 @@ wr('interessi-moratori/index.html', h)
 print('sitemap.xml')
 wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '  <url><loc>https://calcolaprecetti.it%s</loc></url>\n' % p for p in (
-        '/', '/termini-precetto/', '/interessi-moratori/', '/tassi/', '/recupero-crediti/')
+        '/', '/termini-precetto/', '/interessi-moratori/', '/tassi/', '/approfondimenti/precetto-acconti/', '/recupero-crediti/')
     + (('/guide/', '/guide/fattura-non-pagata/', '/guide/decreto-ingiuntivo-tempi-costi/', '/guide/precetto-notificato/',
         '/guide/pignoramento-conto-corrente-stipendio/') if GUIDE else ())
     + (('/chi-sono/',) if CHI_SONO else ()) + (('/valutazione-credito/',) if VALUTAZIONE else ())
@@ -402,7 +403,19 @@ var CASI = [
             '90 giorni: 30.12.2026, più 21 giorni di sospensione (dal 20.10 al 10.11.2026) = 20.01.2027'],
     risultato: 'Efficacia fino a mercoledì 20.01.2027.',
     pagina: 'termini',
-    dati: { notifica: '2026-10-01', giorni: '10', bis: true, bisFrom: '2026-10-20', bisTo: '2026-11-10' } }
+    dati: { notifica: '2026-10-01', giorni: '10', bis: true, bisFrom: '2026-10-20', bisTo: '2026-11-10' } },
+  { titolo: 'Due acconti, prima e dopo il decreto ingiuntivo',
+    testo: 'Capitale € 10.000,00 con interessi moratori dal 01.02.2026; decreto ingiuntivo del 15.05.2026 con spese € 145,50 e compensi € 567,00, più rimborso forfettario e C.P.A.; acconti di € 2.000,00 il 10.03.2026 e di € 3.000,00 il 20.07.2026; conteggio al 30.11.2026, compenso di precetto medio.',
+    conto: ['Interessi dal 01.02 al 10.03.2026, 38 giorni: 10.000,00 × 10,15% × 38 / 365 = 105,67',
+            'Primo acconto, anteriore al decreto: 105,67 agli interessi, 1.894,33 al capitale; capitale residuo 8.105,67',
+            'Interessi dal giorno 11.03 al 30.06.2026, 112 giorni: 8.105,67 × 10,15% × 112 / 365 = 252,45; dal 01.07 al 20.07.2026, 20 giorni: 8.105,67 × 10,40% × 20 / 365 = 46,19',
+            'Secondo acconto: 823,63 a spese e compensi del decreto, 298,64 agli interessi, 1.877,73 al capitale; capitale residuo 6.227,94',
+            'Interessi dal 21.07 al 30.11.2026, 133 giorni: 6.227,94 × 10,40% × 133 / 365 = 236,01',
+            'Credito residuo 6.227,94 + 236,01 = 6.463,95; compenso medio del precetto 236,00, rimborso forfettario 35,40, C.P.A. 10,86'],
+    risultato: 'Totale € 6.746,21.',
+    pagina: 'precetto',
+    dati: { end: '2026-11-30', items: [{ amount: '10.000,00', type: 'mora', from: '2026-02-01' }], titolo: 'di', spese: '145,50', compensi: '567,00',
+            feeMode: 'medio', acconti: [{ date: '2026-03-10', amount: '2.000,00' }, { date: '2026-07-20', amount: '3.000,00' }], titleDate: '2026-05-15' } }
 ];
 '''
 js = swap(js, '\nvar Core = (function () {', CASI + '\nvar Core = (function () {', 'casi di verifica condivisi (CASI)')
@@ -652,9 +665,11 @@ for root, dirs, files in os.walk(SITE):
         if f.endswith(('.html', '.js', '.css', '.xml')) or f == 'LICENSE':
             p = os.path.join(root, f)
             s = io.open(p, encoding='utf-8').read()
-            for old in (OLD_URL, 'href="/#', "data-open"):
+            for old in (OLD_URL, "data-open"):
                 if old in s:
                     print('ATTENZIONE: %s in %s' % (old, os.path.relpath(p, SITE)))
+            if re.search(r'href="/#(?!caso-\d")', s):  # vecchie ancore della home; i casi di verifica (/#caso-N) sono ammessi
+                print('ATTENZIONE: href="/# in %s' % os.path.relpath(p, SITE))
 print('ok')
 
 # ---------------------------------------------------------------- passaggio finale: accessibilità, copia statica, sitemap, robots.txt

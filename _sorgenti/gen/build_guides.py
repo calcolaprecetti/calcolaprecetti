@@ -26,6 +26,7 @@ G1 = '/guide/fattura-non-pagata/'
 G2 = '/guide/decreto-ingiuntivo-tempi-costi/'
 G3 = '/guide/precetto-notificato/'
 G4 = '/guide/pignoramento-conto-corrente-stipendio/'
+AP1 = '/approfondimenti/precetto-acconti/'  # approfondimenti per gli avvocati (testi in gen/build_approfondimenti.py)
 
 
 # --------------------------------------------------------------------------- parti comuni
@@ -154,6 +155,7 @@ FOOTER = '''<footer class="foot">
         <a href="/">Somme del precetto</a>
         <a href="/termini-precetto/">Termini del precetto</a>
         <a href="/interessi-moratori/">Calcolo interessi moratori</a>
+        <a href="''' + AP1 + '''">Acconti nel precetto</a>
       </nav>
       <nav class="foot-col" aria-label="Servizi">
         <h2>Servizi</h2>
@@ -279,10 +281,12 @@ def guide_page(g, site=None):
     base, fix = site['base'], site['content']
     path = g['path']
     mins, words = minutes(g['body'] + faq_html(g['faqs']) + gloss_html(g['gloss']))
-    crumbs_ld = {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": base + "/"},
-        {"@type": "ListItem", "position": 2, "name": site['crumbs'][0], "item": base + site['crumbs'][1].split('#')[0]},
-        {"@type": "ListItem", "position": 3, "name": g['crumb'], "item": base + path}]}
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": base + "/"}]
+    if site['crumbs']:  # None: percorso di due soli livelli (Home › pagina), come negli approfondimenti
+        crumbs.append({"@type": "ListItem", "position": 2, "name": site['crumbs'][0], "item": base + site['crumbs'][1].split('#')[0]})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": g['crumb'], "item": base + path})
+    crumbs_ld = {"@type": "BreadcrumbList", "itemListElement": crumbs}
+    mezzo = (' <a href="%s">%s</a> <span>›</span>' % (site['crumbs'][1], site['crumbs'][0])) if site['crumbs'] else ''
     bp = comuni()
     article_ld = {"@type": "Article", "headline": g['title'], "description": g['desc'], "inLanguage": "it-IT",
                   "datePublished": g.get('pubblicata', GUIDE_PUBBLICATE), "dateModified": bp.AGG, "mainEntityOfPage": base + path,
@@ -304,7 +308,7 @@ def guide_page(g, site=None):
         '',
         '<div class="wrap g-hero">',
         '  <div>',
-        '    <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a> <span>›</span> <a href="%s">%s</a> <span>›</span> %s</nav>' % (site['crumbs'][1], site['crumbs'][0], g['crumb']),
+        '    <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a> <span>›</span>%s %s</nav>' % (mezzo, g['crumb']),
         '    <h1 class="g-title">%s</h1>' % g['h1'],
         '    <p class="g-lead">%s</p>' % g['lead'],
         '    <p class="g-meta"><span>Aggiornata il <time datetime="__AGGIORNATA__">__AGGIORNATA_IT__</time></span><span>%d minuti di lettura</span><span>%s</span></p>' % (mins, g['per']),
@@ -320,13 +324,13 @@ def guide_page(g, site=None):
         '',
         '<div class="wrap g-layout">',
         '  <nav class="g-toc" aria-labelledby="tocTitle">',
-        '    <h2 id="tocTitle">In questa guida</h2>',
+        '    <h2 id="tocTitle">%s</h2>' % site.get('toc', 'In questa guida'),
         '    <ol>', toc, '    </ol>',
         '  </nav>',
         '  <main class="g-main">',
         fix(g['body'].strip()),
         '',
-        fix(gloss_html(g['gloss'])),
+        fix(gloss_html(g['gloss'])) if g['gloss'] else '',
         '',
         fix(faq_html(g['faqs'])),
         '',
@@ -334,7 +338,7 @@ def guide_page(g, site=None):
         site['end'],
         '',
         '<div class="g-end">',
-        '<p>Questa guida spiega le regole generali e non sostituisce un parere sul tuo caso specifico.</p>',
+        '<p>%s</p>' % site.get('avviso', 'Questa guida spiega le regole generali e non sostituisce un parere sul tuo caso specifico.'),
         '<details><summary>Norme citate</summary><p>%s</p></details>' % g['norme'],
         '</div>',
         bp.autore(data=False).rstrip('\n'),  # chi cura la guida, come nelle altre pagine (la data è già sotto il titolo)

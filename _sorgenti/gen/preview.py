@@ -31,6 +31,7 @@ PAGES = {  # indirizzo del sito -> (file sorgente, file dell'anteprima)
     '/guide/precetto-notificato/': ('guide/precetto-notificato/index.html', 'precetto-notificato.html'),
     '/guide/pignoramento-conto-corrente-stipendio/': ('guide/pignoramento-conto-corrente-stipendio/index.html', 'pignoramento.html'),
     '/tassi/': ('tassi/index.html', 'tassi.html'),
+    '/approfondimenti/precetto-acconti/': ('approfondimenti/precetto-acconti/index.html', 'precetto-acconti.html'),
     '/privacy/': ('privacy/index.html', 'privacy.html'),
     '/note-legali/': ('note-legali/index.html', 'note-legali.html'),
     '/chi-sono/': ('chi-sono/index.html', 'chi-sono.html'),

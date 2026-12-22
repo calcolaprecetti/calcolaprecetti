@@ -1,50 +1,54 @@
 {
  "/": {
-  "impronta": "cb0732c63c54df61",
-  "data": "2026-12-17"
+  "impronta": "f7bf2f6646beae16",
+  "data": "2026-12-22"
  },
  "/termini-precetto/": {
-  "impronta": "ebd83776cc425f74",
+  "impronta": "076f43b11f4d433e",
   "data": "2026-12-17"
  },
  "/interessi-moratori/": {
-  "impronta": "e55b1a44a38182a6",
+  "impronta": "be399458871d52c7",
   "data": "2026-12-17"
  },
  "/tassi/": {
-  "impronta": "00e745b32b15280c",
-  "data": "2026-12-17"
+  "impronta": "4087980e77c4341b",
+  "data": "2026-12-22"
  },
  "/chi-sono/": {
-  "impronta": "0d7e8fdf699787b2",
+  "impronta": "e6bf497d03e66bb6",
   "data": "2026-12-17"
  },
  "/valutazione-credito/": {
-  "impronta": "cf628606853720c1",
+  "impronta": "d93e511bbea72540",
   "data": "2026-12-17"
  },
  "/recupero-crediti/": {
-  "impronta": "7146b67e50a324d8",
+  "impronta": "506dfae632f86cc5",
   "data": "2026-12-17"
  },
  "/guide/": {
-  "impronta": "b919b9efcab5adb7",
+  "impronta": "a378effb9afc899f",
   "data": "2026-12-17"
  },
  "/guide/fattura-non-pagata/": {
-  "impronta": "7a76661df5a97109",
+  "impronta": "e8e60fc0bf8a901c",
   "data": "2026-12-17"
  },
  "/guide/decreto-ingiuntivo-tempi-costi/": {
-  "impronta": "a802b6fbcc8add05",
+  "impronta": "1adefd3426048809",
   "data": "2026-12-17"
  },
  "/guide/precetto-notificato/": {
-  "impronta": "a6e7c461380117d3",
+  "impronta": "cb0bd1dae4691cd5",
   "data": "2026-12-17"
  },
  "/guide/pignoramento-conto-corrente-stipendio/": {
-  "impronta": "fc05224e86227a67",
+  "impronta": "c39a90e428d20b48",
   "data": "2026-12-17"
+ },
+ "/approfondimenti/precetto-acconti/": {
+  "impronta": "9541ac0d9d5e9a3f",
+  "data": "2026-12-22"
  }
 }
